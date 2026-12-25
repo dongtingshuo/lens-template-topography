@@ -3,6 +3,13 @@
 [![CI](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/ci.yml) [![Docs](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/docs.yml) [![CD HF Space](https://img.shields.io/github/actions/workflow/status/dongtingshuo/lens-template-topography/publish-hf-space.yml?branch=main&event=push&label=CD%20HF%20Space)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/publish-hf-space.yml) [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)](LICENSE)
 [![Lens Power Mapping](https://img.shields.io/badge/Hugging%20Face-Lens%20Power%20Mapping-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/spaces/TingshuoDong/lens-power-mapping)
 
+![Backend](https://img.shields.io/badge/Backend-YOLOv5%20segmentation-334155?style=flat)
+![Fallback](https://img.shields.io/badge/Fallback-Classical%20image%20processing-334155?style=flat)
+![Measurement](https://img.shields.io/badge/Measurement-Hartmann%20spot%20analysis-334155?style=flat)
+![Export](https://img.shields.io/badge/Export-ONNX-334155?style=flat)
+[![Tests](https://img.shields.io/badge/Tests-pytest-334155?style=flat)](.github/workflows/ci.yml)
+[![CI Python](https://img.shields.io/badge/CI%20Python-3.9%20%2F%203.12-3776AB?style=flat)](.github/workflows/ci.yml)
+
 > The public Hugging Face Space is connected to the reviewed publishing workflow. See [HF publishing guide](HF-PUBLISH.md) for the scope and verification process. / 已接通公开 HF Space 自动发布，发布文件需通过回下载校验。
 
 镜片模板识别与焦度地形图测量工程，提供镜片区域识别、中心定位、Hartmann 点阵位移测量、屈光度矩阵拟合和焦度地形图输出能力。默认生产链路采用 GPU + YOLOv5 segmentation 完成镜片模板识别，轻量 Python/classical 链路作为无 GPU、无权重或快速演示时的备选。
