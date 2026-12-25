@@ -247,3 +247,7 @@ This project is released under `GPL-3.0-or-later`.
 
 - [Contributing guide / 贡献指南](CONTRIBUTING.md)
 - [Security policy / 安全策略](SECURITY.md)
+
+## Hugging Face publishing / 自动发布
+
+See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
