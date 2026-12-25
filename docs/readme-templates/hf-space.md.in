@@ -1,0 +1,34 @@
+---
+title: {{space_title}}
+emoji: 🔍
+colorFrom: blue
+colorTo: gray
+sdk: static
+app_file: index.html
+pinned: false
+license: {{hf_license}}
+short_description: {{space_short_description}}
+tags:
+- optics
+- computer-vision
+- hartmann
+- synthetic-data
+---
+
+# {{space_title}} / 镜片焦度地形图
+
+A browser-oriented demonstration of the Hartmann spot-displacement and refractive-power estimation workflow from [{{title}}]({{repository_url}}).
+
+{{summary_en}}
+
+## Scope / 使用范围
+
+The intended static demonstration uses synthetic reference and measurement patterns and visualizes local power and displacement. It does not measure physical lenses or assert calibrated clinical accuracy. The reviewed application package must pass validation before publication; this card is prepared in advance, not evidence of a public or working deployment.
+
+{{summary_zh}}
+
+静态演示计划使用合成的参考与测量光斑点阵，展示局部焦度与位移结果，不等同真实镜片测量或临床精度验证。正式公开须待应用文件验收和部署权限接通。
+
+## License / 许可
+
+The original project is distributed under {{license}}. See the source repository license and the reviewed demo's LICENSE file.

@@ -1,5 +1,9 @@
 # Lens Template Recognition and Refractive Power Topography / 镜片模板识别与焦度地形图测量
 
+[![CI](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/ci.yml) [![Docs](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/docs.yml) [![HF publish](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/publish-hf-space.yml/badge.svg?branch=main)](https://github.com/dongtingshuo/lens-template-topography/actions/workflows/publish-hf-space.yml) [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)](LICENSE)
+
+> Hugging Face publishing is gated and not reported as passing; see [HF publishing guide](HF-PUBLISH.md). / Hugging Face 自动发布尚待配置，徽章不代表已经发布成功。
+
 镜片模板识别与焦度地形图测量工程，提供镜片区域识别、中心定位、Hartmann 点阵位移测量、屈光度矩阵拟合和焦度地形图输出能力。默认生产链路采用 GPU + YOLOv5 segmentation 完成镜片模板识别，轻量 Python/classical 链路作为无 GPU、无权重或快速演示时的备选。
 
 This project implements lens-template recognition, center localization, Hartmann spot-displacement measurement, refractive power matrix fitting, and power-topography reporting. The default production workflow uses GPU-backed YOLOv5 segmentation for lens-template recognition, while the lightweight Python/classical workflow is kept as a fallback for GPU-free, weight-free, or demo environments.
@@ -251,3 +255,18 @@ This project is released under `GPL-3.0-or-later`.
 ## Hugging Face publishing / 自动发布
 
 See [Publishing guide / 发布说明](HF-PUBLISH.md) for the reviewed artifact and demo publication workflow.
+
+## Documentation source / 文档统一来源
+
+Edit shared facts in `docs/project-docs.json` and platform-specific wording in
+`docs/readme-templates/`. Run `python scripts/render_project_docs.py`
+to regenerate the documented outputs; `--check` verifies them without writing.
+GitHub Actions validates on pull requests and regenerates tracked documents on
+the default branch. Do not edit generated documents directly.
+
+在 `docs/project-docs.json` 更新共用事实，在 `docs/readme-templates/`
+维护各平台的表达模板。执行 `python scripts/render_project_docs.py`
+生成各平台文档；`--check` 仅校验，不写文件。默认分支上的 Actions
+自动更新已纳入版本管理的生成文档；请勿直接编辑生成结果。
+
+[Documentation source / 文档统一来源](docs/DOCUMENTATION_SOURCE.md)

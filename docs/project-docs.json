@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "values": {
+    "title": "Lens Template Recognition and Refractive Power Topography / 镜片模板识别与焦度地形图测量",
+    "space_title": "Lens Power Mapping",
+    "space_short_description": "Synthetic Hartmann lens power analysis.",
+    "license": "GPL-3.0-or-later",
+    "hf_license": "gpl-3.0",
+    "repository_url": "https://github.com/dongtingshuo/lens-template-topography",
+    "summary_zh": "镜片模板识别与焦度地形图测量工程，提供镜片区域识别、中心定位、Hartmann 点阵位移测量、屈光度矩阵拟合和焦度地形图输出能力。默认生产链路采用 GPU + YOLOv5 segmentation 完成镜片模板识别，轻量 Python/classical 链路作为无 GPU、无权重或快速演示时的备选。",
+    "summary_en": "This project implements lens-template recognition, center localization, Hartmann spot-displacement measurement, refractive power matrix fitting, and power-topography reporting. The default production workflow uses GPU-backed YOLOv5 segmentation for lens-template recognition, while the lightweight Python/classical workflow is kept as a fallback for GPU-free, weight-free, or demo environments."
+  },
+  "outputs": [
+    {
+      "template": "docs/readme-templates/github.md.in",
+      "output": "README.md"
+    },
+    {
+      "template": "docs/readme-templates/hf-space.md.in",
+      "output": "hf-space/README.md"
+    }
+  ]
+}
