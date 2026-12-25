@@ -3,6 +3,13 @@ name: Publish reviewed Hugging Face Space
 
 on:
   workflow_dispatch:
+    inputs:
+      hardware_action:
+        description: 'Optional static Space hardware maintenance (publish is the normal action)'
+        required: true
+        default: publish
+        type: choice
+        options: [publish, inspect, release-static-gpu]
   push:
     branches: [main]
     paths:
@@ -10,7 +17,7 @@ on:
       - 'docs/project-docs.json'
       - 'docs/readme-templates/**'
       - 'scripts/render_project_docs.py'
-      - '.github/workflows/publish-hf-space.yml'
+      # Orchestration-only edits do not republish unchanged Space source.
 
 permissions:
   contents: read
@@ -21,7 +28,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main' && (vars.HF_PUBLISH_SPACE_ENABLED == 'true' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' && vars.HF_PUBLISH_SPACE_ENABLED == 'true' || github.event_name == 'workflow_dispatch' && inputs.hardware_action == 'publish')
     permissions:
       contents: read
       id-token: write
@@ -84,3 +91,56 @@ jobs:
                   raise SystemExit("HF round-trip mismatch: " + name)
           print("All staged files verified by fresh download.")
           PY_VERIFY
+
+  static-hardware:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.hardware_action == 'inspect' || inputs.hardware_action == 'release-static-gpu')
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install supported Hub API
+        run: python -m pip install 'huggingface_hub>=1.19.0,<2'
+      - name: Inspect and optionally release stale ZeroGPU request
+        env:
+          HF_OIDC_RESOURCE: spaces/TingshuoDong/lens-power-mapping
+          HARDWARE_ACTION: ${{ inputs.hardware_action }}
+        run: |
+          python - <<'PY_HW'
+          import os
+          import subprocess
+          from huggingface_hub import HfApi
+          from huggingface_hub.errors import HfHubHTTPError
+
+          repo = "TingshuoDong/lens-power-mapping"
+          action = os.environ["HARDWARE_ACTION"]
+          if action not in {"inspect", "release-static-gpu"}:
+              raise SystemExit("Unexpected hardware action")
+          # Token is scoped to this one repo and never printed or persisted.
+          token = subprocess.check_output(["hf", "auth", "token"], text=True).strip()
+          if not token:
+              raise SystemExit("OIDC token exchange did not return a token")
+          api = HfApi(token=token)
+          info = api.space_info(repo)
+          before = api.get_space_runtime(repo)
+          print(f"SDK={info.sdk}; stage={before.stage}; hardware={before.hardware}; requested_hardware={before.requested_hardware}")
+          if action == "inspect":
+              raise SystemExit(0)
+          if info.sdk != "static" or before.requested_hardware != "zero-a10g":
+              raise SystemExit("No eligible stale static ZeroGPU request; no change made.")
+          # Only the free CPU Basic setting, never any paid accelerator.
+          try:
+              result = api.request_space_hardware(repo, hardware="cpu-basic")
+          except HfHubHTTPError as exc:
+              status = getattr(exc.response, "status_code", "unknown")
+              raise SystemExit(f"Official free hardware request rejected by Hub (HTTP {status}); stopped without alternate route.")
+          print(f"Result: stage={result.stage}; hardware={result.hardware}; requested_hardware={result.requested_hardware}")
+          after = api.get_space_runtime(repo)
+          print(f"Verified: stage={after.stage}; hardware={after.hardware}; requested_hardware={after.requested_hardware}")
+          if after.requested_hardware == "zero-a10g":
+              raise SystemExit("Stale ZeroGPU request remains; stop.")
+          PY_HW
